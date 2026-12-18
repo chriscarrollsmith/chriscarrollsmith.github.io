@@ -49,11 +49,11 @@ test.describe('CV works browser', () => {
     const countText = await page.locator('.cv-works-count').innerText();
     const shown = Number(countText.match(/Showing (\d+)/)?.[1] ?? 0);
     expect(shown).toBeGreaterThan(0);
-    expect(shown).toBeLessThan(65);
+    expect(shown).toBeLessThan(66);
 
     await yearSummary.click();
     await page.getByRole('button', { name: 'Clear filters' }).click();
-    await expect(page.locator('.cv-works-count')).toContainText('Showing 65 of 65');
+    await expect(page.locator('.cv-works-count')).toContainText('Showing 66 of 66');
   });
 
   test('filters works by venue facet', async ({ page }) => {
@@ -69,7 +69,7 @@ test.describe('CV works browser', () => {
     const countText = await page.locator('.cv-works-count').innerText();
     const shown = Number(countText.match(/Showing (\d+)/)?.[1] ?? 0);
     expect(shown).toBeGreaterThan(0);
-    expect(shown).toBeLessThan(65);
+    expect(shown).toBeLessThan(66);
     await expect(venueFacet.locator('summary')).toContainText('Venue (1)');
 
     // Selected works should all include the venue string somewhere in the entry.

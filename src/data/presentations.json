@@ -121,6 +121,32 @@
   },
   {
     "type": "paper-conference",
+    "title": "“Stochastic Parrots” No Longer: Why Nothing You Used to Know About AI Applies in the Age of RL",
+    "event-title": "Google DevFest Troy",
+    "event-date": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          24
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "custom": {
+      "section": "Papers Presented",
+      "featured": true,
+      "videoUrl": "https://www.youtube.com/watch?v=IueBHQPR2zY"
+    }
+  },
+  {
+    "type": "paper-conference",
     "title": "AI-Assisted Coordination: Solving Incentive Misalignment in Real Time",
     "event-title": "AI for Collective Sensemaking Unconference",
     "event-date": {

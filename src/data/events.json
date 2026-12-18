@@ -62,5 +62,13 @@
         "eventUrl": "https://gdg.community.dev/events/details/google-gdg-hudson-presents-devfest-2024-troy-ny/",
         "videoUrl": "https://youtu.be/HSCNt4EBUpM?si=9ELYUaEejVuXea8D",
         "slidesUrl": "https://docs.google.com/presentation/d/1BDwt2ibhF4GPTkBZsgehzBM03ba-SeaFmq8YlaY5ufA/edit?usp=sharing"
+    },
+    {
+        "title": "“Stochastic Parrots” No Longer: Why Nothing You Used to Know About AI Applies in the Age of RL — Google DevFest Troy",
+        "start": "2026-10-24",
+        "format": "in-person",
+        "location": "RPI, Troy, NY",
+        "eventUrl": "https://hvtechfest.com/session/session-2-three-tracks",
+        "videoUrl": "https://www.youtube.com/watch?v=IueBHQPR2zY"
     }
 ]
