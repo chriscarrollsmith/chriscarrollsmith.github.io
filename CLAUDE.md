@@ -56,7 +56,7 @@ node visual_qa/capture_anchors.mjs \
   --base-url http://localhost:4321 \
   --start-dev \
   --label baseline \
-  "#home" "#about" "#projects" "#writing" "#events" \
+  "#home" "#company" "#sovtech" "#ideas" "#community" "#contact" \
   "/cv" "/blog" "/blog/1"
 ```
 
@@ -90,7 +90,7 @@ node visual_qa/capture_anchors.mjs \
   --base-url http://localhost:4321 \
   --start-dev \
   --label candidate \
-  "#home" "#about" "#projects" "#writing" "#events" \
+  "#home" "#company" "#sovtech" "#ideas" "#community" "#contact" \
   "/cv" "/blog" "/blog/1"
 ```
 

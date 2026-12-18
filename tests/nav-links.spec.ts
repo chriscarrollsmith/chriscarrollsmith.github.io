@@ -22,59 +22,53 @@ test.describe('Navigation Links', () => {
   // Expected navigation structure with verification signals
   const expectedNavItems: NavItem[] = [
     {
-      text: 'Home',
-      href: '/#home',
+      text: 'Company',
+      href: '/#company',
       targetUrl: '/',
-      targetHash: '#home',
+      targetHash: '#company',
       verifyContent: async (page) => {
-        // Check for unique home section content
-        await expect(page.locator('#home')).toBeVisible();
-        await expect(page.locator('#home h1')).toContainText(/christopher carroll smith/i);
+        await expect(page.locator('#company')).toBeVisible();
+        await expect(page.locator('#company')).toContainText(/promptly technologies/i);
       }
     },
     {
-      text: 'About',
-      href: '/#about',
+      text: 'SovTech',
+      href: '/#sovtech',
       targetUrl: '/',
-      targetHash: '#about',
+      targetHash: '#sovtech',
       verifyContent: async (page) => {
-        await expect(page.locator('#about')).toBeVisible();
-        // About section has "President of Promptly Technologies" text
-        await expect(page.locator('#about')).toContainText(/promptly technologies/i);
+        await expect(page.locator('#sovtech')).toBeVisible();
+        await expect(page.locator('#sovtech')).toContainText(/excel-grapher/i);
       }
     },
     {
-      text: 'Projects',
-      href: '/#projects',
+      text: 'Ideas',
+      href: '/#ideas',
       targetUrl: '/',
-      targetHash: '#projects',
+      targetHash: '#ideas',
       verifyContent: async (page) => {
-        await expect(page.locator('#projects')).toBeVisible();
-        // Projects section has category titles - check for the first one
-        await expect(page.locator('#projects .category-title').first()).toBeVisible();
+        await expect(page.locator('#ideas')).toBeVisible();
+        await expect(page.locator('#ideas')).toContainText(/stochastic parrots/i);
       }
     },
     {
-      text: 'Writing',
-      href: '/#writing',
+      text: 'Community',
+      href: '/#community',
       targetUrl: '/',
-      targetHash: '#writing',
+      targetHash: '#community',
       verifyContent: async (page) => {
-        await expect(page.locator('#writing')).toBeVisible();
-        // Writing section has the writing grid
-        await expect(page.locator('#writing .writing-grid')).toBeVisible();
+        await expect(page.locator('#community')).toBeVisible();
+        await expect(page.locator('#community .events-list li').first()).toBeVisible();
       }
     },
     {
-      text: 'Events',
-      href: '/#events',
+      text: 'Contact',
+      href: '/#contact',
       targetUrl: '/',
-      targetHash: '#events',
+      targetHash: '#contact',
       verifyContent: async (page) => {
-        await expect(page.locator('#events')).toBeVisible();
-        // Events section has h2 with "Events" and the visible list
-        await expect(page.locator('#events h2')).toContainText(/events/i);
-        await expect(page.locator('#events .events-list li').first()).toBeVisible();
+        await expect(page.locator('#contact')).toBeVisible();
+        await expect(page.locator('#contact form')).toBeVisible();
       }
     },
     {
@@ -286,10 +280,10 @@ test.describe('Navigation Links', () => {
     const header = page.locator('#header');
     const toggle = header.locator('.header-toggle');
     const nav = header.locator('#primary-nav');
-    const aboutLink = nav.locator('a:has-text("About")');
+    const companyLink = nav.locator('a:has-text("Company")');
 
     await expect(toggle).toBeVisible();
-    await expect(aboutLink).toBeHidden();
+    await expect(companyLink).toBeHidden();
 
     // Single-row bar should not dwarf the viewport
     const headerBox = await header.boundingBox();
@@ -298,11 +292,11 @@ test.describe('Navigation Links', () => {
 
     await toggle.click();
     await expect(header).toHaveClass(/is-open/);
-    await expect(aboutLink).toBeVisible();
+    await expect(companyLink).toBeVisible();
 
-    await aboutLink.click();
+    await companyLink.click();
     await expect(header).not.toHaveClass(/is-open/);
-    await expect(page.locator('#about')).toBeInViewport();
+    await expect(page.locator('#company')).toBeInViewport();
   });
 
   test('should support keyboard navigation', async ({ page }) => {

@@ -34,7 +34,7 @@ const Footer: React.FC<FooterProps> = ({ foregroundColor = 'white', backgroundCo
               ) : null;
             })}
           </div>
-          <p className="small" style={{color: foregroundColor}}>Copyright © {typedSiteProperties.name} 2024</p>
+          <p className="small" style={{color: foregroundColor}}>Copyright © {typedSiteProperties.name} 2026</p>
         </div>
       </section>
     );

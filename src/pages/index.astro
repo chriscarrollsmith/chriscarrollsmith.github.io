@@ -1,15 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeaderAstro from '../components/HeaderAstro.astro';
-import HomeClient from '../components/HomeClient.tsx';
-import About from '../components/About.tsx';
-import Projects from '../components/Projects.tsx';
-import ProjectFeature from '../components/ProjectFeature.tsx';
-import Writing from '../components/Writing.tsx';
-import Events from '../components/Events.tsx';
-import Footer from '../components/Footer.tsx';
+import SovTechPipeline from '../components/SovTechPipeline';
+import DevFestFacade from '../components/DevFestFacade';
+import Events from '../components/Events';
+import ContactForm from '../components/ContactForm';
+import Footer from '../components/Footer';
 import { buildHomeJsonLd, SITE_DESCRIPTION, SITE_NAME } from '../seo/sitePerson';
 import '../App.css';
+import '../components/HomeSpreads.css';
 ---
 
 <BaseLayout
@@ -20,16 +19,257 @@ import '../App.css';
   <Fragment slot="head">
     <script is:inline type="application/ld+json" set:html={JSON.stringify(buildHomeJsonLd())} />
   </Fragment>
-  <div class="App">
+
+  <div class="App home-page">
     <HeaderAstro />
     <main>
-      <HomeClient client:load />
-      <About client:load />
-      <Projects client:load />
-      <ProjectFeature client:load />
-      <Writing client:only="react" />
-      <Events client:only="react" />
+      <!-- 1. HERO -->
+      <section class="home-hero" id="home">
+        <img
+          class="home-hero-bg"
+          src="/images/Chris_landscape.jpg"
+          alt="Photograph of Christopher Smith in a plum suit outside a historic inn"
+        />
+        <div class="home-hero-scrim" aria-hidden="true"></div>
+        <div class="home-hero-inner">
+          <h1 class="home-hero-title">Christopher Carroll Smith</h1>
+          <p class="home-hero-subtitle">Founder</p>
+          <p class="home-hero-meta">Promptly Technologies · Capital Region, New York</p>
+          <a class="home-hero-scroll" href="#company" aria-label="Scroll to company story">
+            <img src="/images/down-arrow.svg" alt="" width="44" height="44" />
+          </a>
+        </div>
+      </section>
+
+      <!-- 2. BUILDING PROMPTLY TECHNOLOGIES -->
+      <section class="home-spread home-spread--company" id="company">
+        <div class="home-container">
+          <header class="home-section-header">
+            <p class="home-kicker">01 / Promptly Technologies</p>
+            <h2 class="home-display-heading">
+              Three years from near-zero to sovereign-scale engineering.
+            </h2>
+          </header>
+
+          <div class="home-company-grid">
+            <div class="home-company-media">
+              <figure class="home-figure">
+                <div class="home-figure-frame">
+                  <img
+                    class="home-figure-img"
+                    src="/images/imf-wb-climate-week.webp"
+                    alt="Christopher Carroll Smith standing with members of the Teal Insights, Nature Finance, and Systemiq teams in a glass-walled World Bank conference room during Climate Week"
+                    width="1024"
+                    height="576"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <figcaption class="home-figcaption">
+                  With the Teal Insights, Nature Finance, and Systemiq teams at an IMF/World Bank
+                  session during Climate Week.
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="home-chapters">
+              <article class="home-chapter">
+                <p class="home-chapter-eyebrow">Year One · Reset</p>
+                <p>
+                  After nearly zeroing out the bank accounts in year one, I stripped away
+                  speculative demos and focused on hard, high-leverage software problems.
+                </p>
+              </article>
+
+              <article class="home-chapter">
+                <p class="home-chapter-eyebrow">The Pivot · ~3× YoY</p>
+                <p>
+                  I rebuilt{' '}
+                  <a href="https://promptlytechnologies.com" target="_blank" rel="noreferrer">
+                    Promptly Technologies
+                  </a>{' '}
+                  into a high-margin software services business growing revenue ~3× YoY—serving
+                  clients in survey research and sovereign advisory alongside teams at the IMF,
+                  World Bank, and Uganda&rsquo;s Ministry of Finance.
+                </p>
+              </article>
+
+              <article class="home-chapter">
+                <p class="home-chapter-eyebrow">The Team · Investing Locally</p>
+                <p>
+                  This year I hired two interns and promoted both into full-time junior developers,
+                  with another intern starting in January.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. FLAGSHIP ENGINEERING: EXCEL-GRAPHER & SOVTECH -->
+      <section class="home-spread home-spread--dark" id="sovtech">
+        <div class="home-container">
+          <header class="home-section-header">
+            <p class="home-kicker">02 / Flagship Engineering</p>
+            <h2 class="home-display-heading">
+              Turning sovereign debt spreadsheets into interpretable Python.
+            </h2>
+          </header>
+
+          <p class="home-lead">
+            With Teal Insights, we built <strong>excel-grapher</strong>—a full Excel emulator in
+            Python and a transpiler that extracts workbook logic into a standalone, readable Python
+            library powering <strong>SovTech</strong>, software for ministries of finance in
+            developing countries to analyze sovereign debt sustainability.
+          </p>
+
+          <div class="home-cta-row">
+            <a
+              class="home-btn-primary"
+              href="https://teal-insights.github.io/py-lic-dsf-whitepaper/whitepaper.html"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Read the Whitepaper →
+            </a>
+            <a
+              class="home-btn-ghost"
+              href="https://github.com/Teal-Insights/excel-grapher"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Inspect excel-grapher on GitHub →
+            </a>
+          </div>
+
+          <SovTechPipeline client:load />
+
+          <p class="home-quiet-footnote">
+            Explore my{' '}
+            <a href="https://github.com/chriscarrollsmith" target="_blank" rel="noreferrer">
+              GitHub
+            </a>{' '}
+            for more projects, including open-source web development and ETL tools, or browse my
+            full <a href="/cv">CV</a>.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. THINKING, TALKS & 2027 VISION -->
+      <section class="home-spread home-spread--ideas" id="ideas">
+        <div class="home-container">
+          <header class="home-section-header">
+            <p class="home-kicker">03 / Ideas, Talks &amp; 2027 Vision</p>
+            <h2 class="home-display-heading">What comes after chatbots.</h2>
+          </header>
+
+          <div class="home-keynote-grid">
+            <DevFestFacade
+              client:load
+              videoId="IueBHQPR2zY"
+              posterSrc="/images/devfest-2026-thumbnail.webp"
+              title="“Stochastic Parrots” No Longer: Why Nothing You Used to Know About AI Applies in the Age of RL"
+              eventLabel="Google DevFest Troy 2026"
+            />
+            <div class="home-keynote-copy">
+              <p class="home-chapter-eyebrow">Featured Keynote · October 2026</p>
+              <h3>&ldquo;Stochastic Parrots&rdquo; No Longer</h3>
+              <p>
+                Why the mental models people formed during the early pretraining era break down in
+                the age of reinforcement learning—and what builders, leaders, and citizens should be
+                doing now.
+              </p>
+              <a
+                href="https://youtu.be/IueBHQPR2zY"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Open full talk on YouTube →
+              </a>
+            </div>
+          </div>
+
+          <div class="home-theses-block">
+            <p class="home-section-sublabel">Three Working Theses</p>
+            <div class="home-theses-grid">
+              <article class="home-thesis">
+                <span class="home-thesis-num">I</span>
+                <h3>Activism of opportunity</h3>
+                <p>
+                  AI makes possible much higher levels of civic engagement—lowering the activation
+                  energy for ordinary residents to research policy, participate meaningfully, and
+                  practice &ldquo;activism of opportunity.&rdquo;
+                </p>
+              </article>
+
+              <article class="home-thesis">
+                <span class="home-thesis-num">II</span>
+                <h3>2027: The year of physical AI</h3>
+                <p>
+                  The frontier is shifting from moving bits to moving molecules—and New York&rsquo;s
+                  Capital Region, with its deep hardtech and industrial heritage, is uniquely
+                  positioned for leadership.
+                </p>
+              </article>
+
+              <article class="home-thesis">
+                <span class="home-thesis-num">III</span>
+                <h3>The human moat</h3>
+                <p>
+                  Humans must lean into community, soft skills, and local knowledge—while
+                  cultivating a genuinely deep understanding of the work machines are doing.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <div class="home-ideas-footer">
+            <div class="home-archive-links">
+              <a href="/blog">All blog essays →</a>
+              <a href="https://knowledgeworkersguide.substack.com/" target="_blank" rel="noreferrer">
+                Substack newsletter →
+              </a>
+              <a href="/cv">Academic CV →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. COMMUNITY, WORKFORCE & EVENTS -->
+      <section class="home-spread home-spread--community" id="community">
+        <div class="home-container">
+          <header class="home-section-header">
+            <p class="home-kicker">04 / Community &amp; Workforce</p>
+            <h2 class="home-display-heading">
+              Building durable technical capacity in the Capital Region.
+            </h2>
+          </header>
+
+          <Events client:only="react" />
+        </div>
+      </section>
+
+      <!-- 6. CLOSING CONTACT BAND -->
+      <section class="home-spread home-spread--contact" id="contact">
+        <div class="home-container">
+          <header class="home-section-header">
+            <p class="home-kicker">05 / Get in Touch</p>
+            <h2 class="home-display-heading">Let&rsquo;s build something consequential.</h2>
+          </header>
+
+          <div class="home-contact-grid">
+            <p class="home-lead">
+              Reach out about sovereign or research software architecture, technical partnerships,
+              keynote speaking, or Capital Region hardtech and workforce collaborations.
+            </p>
+            <div class="home-contact-card">
+              <ContactForm client:load />
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
+
     <Footer client:load />
   </div>
 </BaseLayout>

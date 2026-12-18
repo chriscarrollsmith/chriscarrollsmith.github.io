@@ -4,7 +4,7 @@ import eventsJSON from '../src/data/events.json' with { type: 'json' };
 import type { EventItem } from '../src/types/data';
 import { buildDisplayEvents, formatEventDate, parseEvent } from '../src/utils/events';
 
-const PAGE_SIZE = 2;
+const PAGE_SIZE = 3;
 const PINNED_DATE = new Date(2025, 9, 28, 12, 0, 0); // Oct 28, 2025 (mix of upcoming & past)
 
 const expectedOrdered = buildDisplayEvents(
@@ -23,7 +23,7 @@ test.describe('Events widget', () => {
     await page.clock.install({ time: PINNED_DATE });
 
     await page.goto('/');
-    const eventsSection = page.locator('#events');
+    const eventsSection = page.locator('#community');
     await eventsSection.locator('.events-list li').first().waitFor({ state: 'visible' });
 
     const items = eventsSection.locator('.events-item');
@@ -35,7 +35,7 @@ test.describe('Events widget', () => {
     await expect(items).toHaveCount(PAGE_SIZE);
     await expect(prevButton).toBeDisabled();
     await expect(nextButton).toBeEnabled();
-    await expect(eventsSection.locator('.events-count')).toHaveText(`Showing 1–2 of ${totalEvents}`);
+    await expect(eventsSection.locator('.events-count')).toHaveText(`Showing 1–${PAGE_SIZE} of ${totalEvents}`);
     await expect(dots).toHaveCount(totalPages);
 
     for (let i = 0; i < PAGE_SIZE; i++) {
@@ -85,7 +85,7 @@ test.describe('Events widget', () => {
     await page.clock.install({ time: PINNED_DATE });
 
     await page.goto('/');
-    const eventsSection = page.locator('#events');
+    const eventsSection = page.locator('#community');
     await eventsSection.locator('.events-list li').first().waitFor({ state: 'visible' });
 
     // Check upcoming cards (last upcoming page, which includes the hybrid workshop too)
@@ -94,7 +94,7 @@ test.describe('Events widget', () => {
     await expect(eventsSection.locator('.events-badge--upcoming').first()).toBeVisible();
 
     const upcomingResults = await new AxeBuilder({ page })
-      .include('#events')
+      .include('#community')
       .withTags(['wcag2a', 'wcag2aa'])
       .analyze();
     expect(upcomingResults.violations, 'Axe-core violations on upcoming events page').toEqual([]);
@@ -104,7 +104,7 @@ test.describe('Events widget', () => {
     await expect(eventsSection.locator('.events-badge--past').first()).toBeVisible();
 
     const pastResults = await new AxeBuilder({ page })
-      .include('#events')
+      .include('#community')
       .withTags(['wcag2a', 'wcag2aa'])
       .analyze();
     expect(pastResults.violations, 'Axe-core violations on past events page').toEqual([]);

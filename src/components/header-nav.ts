@@ -62,7 +62,7 @@ if (scrollToHash) {
 // Highlight the section currently in view on the home page
 const isHomePage = header?.dataset.homePage === 'true';
 if (isHomePage && nav) {
-  const sectionIds = ['home', 'about', 'projects', 'writing', 'events'] as const;
+  const sectionIds = ['home', 'company', 'sovtech', 'ideas', 'community', 'contact'] as const;
   const linkBySection = new Map(
     sectionIds.map((id) => [id, nav.querySelector<HTMLAnchorElement>(`a[data-section="${id}"]`)])
   );
@@ -91,9 +91,9 @@ if (isHomePage && nav) {
         bestId = id;
       }
     }
-    // Near the top of the page, prefer Home even if another section peeks in
+    // Near the top of the page, clear section highlights
     if (window.scrollY < 80) {
-      setActiveSection('home');
+      setActiveSection(null);
       return;
     }
     setActiveSection(bestId);
@@ -125,7 +125,7 @@ if (isHomePage && nav) {
   };
 
   watchSections();
-  // Writing/Events hydrate late (client:only); re-scan briefly
+  // Events hydrates late (client:only); re-scan briefly
   let tries = 0;
   const lateScan = setInterval(() => {
     watchSections();

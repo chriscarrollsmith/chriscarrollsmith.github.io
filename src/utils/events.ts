@@ -81,7 +81,7 @@ export const buildDisplayEvents = (events: BaseEvent[], now: Date): DisplayEvent
 export const formatEventDate = (event: BaseEvent): string =>
   format(event.startDate, 'EEE, MMM d, yyyy');
 
-export const formatTimeWindow = (event: BaseEvent): string => {
+export const formatTimeWindow = (event: BaseEvent): string | null => {
   if (event.isAllDay) {
     if (event.endDate && !isSameDay(event.startDate, event.endDate)) {
       const pattern =
@@ -90,7 +90,7 @@ export const formatTimeWindow = (event: BaseEvent): string => {
           : 'EEE, MMM d';
       return `Through ${format(event.endDate, pattern)}`;
     }
-    return 'All day';
+    return null;
   }
 
   if (event.endDate && isSameDay(event.startDate, event.endDate)) {

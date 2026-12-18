@@ -39,6 +39,11 @@ describe('events utilities', () => {
     expect(formatEventDate(event)).toBe('Sat, Oct 24, 2026');
   });
 
+  it('omits time window for single-day date-only events instead of defaulting to All day', () => {
+    const dateOnly = parseEvent({ title: 'DevFest', start: '2026-10-24' });
+    expect(formatTimeWindow(dateOnly)).toBeNull();
+  });
+
   it('includes year in multi-day time window only when end year differs', () => {
     const sameYear = parseEvent({ title: 'Conf', start: '2026-10-24', end: '2026-10-26' });
     const crossYear = parseEvent({ title: 'Winter', start: '2026-12-30', end: '2027-01-02' });

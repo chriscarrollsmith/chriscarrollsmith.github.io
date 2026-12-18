@@ -123,7 +123,7 @@ test.describe('Console Errors and Warnings', () => {
     await page.waitForLoadState('networkidle');
 
     // Click through various sections
-    const sections = ['#about', '#projects', '#writing', '#events'];
+    const sections = ['/#company', '/#sovtech', '/#ideas', '/#community', '/#contact'];
 
     for (const section of sections) {
       const link = page.locator(`#header a[href="${section}"]`);

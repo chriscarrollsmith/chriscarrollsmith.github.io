@@ -3,12 +3,12 @@ export const SITE_URL = 'https://christophercarrollsmith.com';
 export const SITE_NAME = 'Christopher Carroll Smith';
 
 export const SITE_DESCRIPTION =
-  'Website of Christopher Carroll Smith, software architect, data storyteller, and president of Promptly Technologies, LLC.';
+  'Website of Christopher Carroll Smith, founder of Promptly Technologies, LLC.';
 
-export const PERSON_JOB_TITLE = 'Software Architect';
+export const PERSON_JOB_TITLE = 'Founder';
 
 export const PERSON_DESCRIPTION =
-  'Software architect, data storyteller, and president of Promptly Technologies, LLC';
+  'Founder of Promptly Technologies, LLC';
 
 export const PERSON_SAME_AS = [
   'https://orcid.org/0009-0008-1756-612X',
