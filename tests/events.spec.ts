@@ -87,15 +87,26 @@ test.describe('Events widget', () => {
     await page.goto('/');
     const eventsSection = page.locator('#events');
     await eventsSection.locator('.events-list li').first().waitFor({ state: 'visible' });
-    await eventsSection.locator('.events-dot').nth(boundaryPage).click();
-    await expect(eventsSection.locator('.events-badge--upcoming')).toBeVisible();
-    await expect(eventsSection.locator('.events-badge--past')).toBeVisible();
 
-    const results = await new AxeBuilder({ page })
+    // Check upcoming cards (last upcoming page, which includes the hybrid workshop too)
+    const lastUpcomingPage = Math.floor((firstPastIndex - 1) / PAGE_SIZE);
+    await eventsSection.locator('.events-dot').nth(lastUpcomingPage).click();
+    await expect(eventsSection.locator('.events-badge--upcoming').first()).toBeVisible();
+
+    const upcomingResults = await new AxeBuilder({ page })
       .include('#events')
       .withTags(['wcag2a', 'wcag2aa'])
       .analyze();
+    expect(upcomingResults.violations, 'Axe-core violations on upcoming events page').toEqual([]);
 
-    expect(results.violations, 'Axe-core violations in #events').toEqual([]);
+    // Check past cards
+    await eventsSection.locator('.events-dot').nth(boundaryPage).click();
+    await expect(eventsSection.locator('.events-badge--past').first()).toBeVisible();
+
+    const pastResults = await new AxeBuilder({ page })
+      .include('#events')
+      .withTags(['wcag2a', 'wcag2aa'])
+      .analyze();
+    expect(pastResults.violations, 'Axe-core violations on past events page').toEqual([]);
   });
 });
