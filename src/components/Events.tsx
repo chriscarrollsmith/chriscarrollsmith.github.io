@@ -2,110 +2,57 @@ import { useMemo, useState } from 'react';
 import eventsJSON from '../data/events.json';
 import heroData from '../data/heroimages.json';
 import type { EventItem, HeroImage } from '../types/data';
+import {
+  buildDisplayEvents,
+  formatEventDate,
+  formatTimeWindow,
+  paginateEvents,
+  parseEvent,
+  type BaseEvent,
+  type DisplayEvent,
+} from '../utils/events';
 import './Events.css';
-import { compareAsc, format, isBefore, isSameDay, parseISO } from 'date-fns';
 
 const typedHeroData = heroData as HeroImage[];
 const typedEvents = eventsJSON as EventItem[];
 
 const PAGE_SIZE = 2;
 
-type BaseEvent = EventItem & {
-  startDate: Date;
-  endDate?: Date;
-  isAllDay: boolean;
-};
-
-type DisplayEvent = BaseEvent & {
-  status: 'past' | 'upcoming' | 'today';
-};
-
-const parsedEvents: BaseEvent[] = typedEvents
-  .map(event => {
-    const startDate = parseISO(event.start);
-    const endDate = event.end ? parseISO(event.end) : undefined;
-    const isAllDay = !event.start.includes('T');
-
-    return {
-      ...event,
-      startDate,
-      endDate,
-      isAllDay
-    };
-  })
-  .sort((a, b) => compareAsc(a.startDate, b.startDate));
-
-const buildDisplayEvents = (now: Date): DisplayEvent[] =>
-  parsedEvents.map(event => ({
-    ...event,
-    status: isSameDay(event.startDate, now)
-      ? 'today'
-      : isBefore(event.startDate, now)
-        ? 'past'
-        : 'upcoming'
-  }));
-
-const getInitialIndex = (events: DisplayEvent[]) => {
-  if (events.length <= PAGE_SIZE) {
-    return 0;
-  }
-
-  const firstUpcomingIndex = events.findIndex(event => event.status !== 'past');
-
-  if (firstUpcomingIndex === -1) {
-    return Math.max(events.length - PAGE_SIZE, 0);
-  }
-
-  if (firstUpcomingIndex === events.length - 1) {
-    return Math.max(firstUpcomingIndex - (PAGE_SIZE - 1), 0);
-  }
-
-  return Math.min(firstUpcomingIndex, Math.max(events.length - PAGE_SIZE, 0));
-};
-
-const formatTimeWindow = (event: BaseEvent) => {
-  if (event.isAllDay) {
-    if (event.endDate && !isSameDay(event.startDate, event.endDate)) {
-      return `Through ${format(event.endDate, 'EEE, MMM d')}`;
-    }
-    return 'All day';
-  }
-
-  if (event.endDate && isSameDay(event.startDate, event.endDate)) {
-    return `${format(event.startDate, 'p')} – ${format(event.endDate, 'p')}`;
-  }
-
-  if (event.endDate) {
-    return `${format(event.startDate, 'p')} → ${format(event.endDate, 'EEE, MMM d p')}`;
-  }
-
-  return format(event.startDate, 'p');
-};
+const parsedEvents: BaseEvent[] = typedEvents.map(parseEvent);
 
 const Events: React.FC = () => {
   const hero = typedHeroData.find(h => h.name === 'events');
   const [now] = useState(() => new Date());
-  const events = useMemo(() => buildDisplayEvents(now), [now]);
-  const [startIndex, setStartIndex] = useState(() => getInitialIndex(events));
+  const events = useMemo(() => buildDisplayEvents(parsedEvents, now), [now]);
+  const [page, setPage] = useState(0);
 
   const totalEvents = events.length;
-  const visibleEvents = events.slice(startIndex, startIndex + PAGE_SIZE);
   const hasEvents = totalEvents > 0;
-  const canGoPrevious = startIndex > 0;
-  const canGoNext = startIndex + PAGE_SIZE < totalEvents;
+  const {
+    page: currentPage,
+    totalPages,
+    visibleItems: visibleEvents,
+    showingStart,
+    showingEnd,
+  } = paginateEvents(events, page, PAGE_SIZE);
 
-  const showingStart = Math.min(startIndex + 1, totalEvents);
-  const showingEnd = Math.min(startIndex + PAGE_SIZE, totalEvents);
+  const canGoPrevious = currentPage > 0;
+  const canGoNext = currentPage < totalPages - 1;
+
+  const countLabel =
+    showingStart === showingEnd
+      ? `Showing ${showingStart} of ${totalEvents}`
+      : `Showing ${showingStart}–${showingEnd} of ${totalEvents}`;
 
   const handlePrevious = () => {
     if (canGoPrevious) {
-      setStartIndex(prev => Math.max(prev - PAGE_SIZE, 0));
+      setPage(prev => Math.max(prev - 1, 0));
     }
   };
 
   const handleNext = () => {
     if (canGoNext) {
-      setStartIndex(prev => Math.min(prev + PAGE_SIZE, Math.max(totalEvents - PAGE_SIZE, 0)));
+      setPage(prev => Math.min(prev + 1, totalPages - 1));
     }
   };
 
@@ -145,23 +92,42 @@ const Events: React.FC = () => {
               </ul>
               <div className="events-controls">
                 <button
+                  type="button"
                   className="events-button"
                   onClick={handlePrevious}
                   disabled={!canGoPrevious}
-                  aria-label="Show earlier events"
+                  aria-label="Show previous events"
                 >
-                  ← Earlier
+                  ← Previous
                 </button>
-                <p className="events-count">
-                  Showing {showingStart}–{showingEnd} of {totalEvents}
-                </p>
+                <div className="events-pagination-status">
+                  <p className="events-count">{countLabel}</p>
+                  {totalPages > 1 && (
+                    <div className="events-dots" role="group" aria-label="Event pages">
+                      {Array.from({ length: totalPages }, (_, index) => {
+                        const isActive = index === currentPage;
+                        return (
+                          <button
+                            key={index}
+                            type="button"
+                            className={`events-dot ${isActive ? 'events-dot--active' : ''}`}
+                            onClick={() => setPage(index)}
+                            aria-label={`Page ${index + 1} of ${totalPages}`}
+                            aria-current={isActive ? 'page' : undefined}
+                          />
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
                 <button
+                  type="button"
                   className="events-button"
                   onClick={handleNext}
                   disabled={!canGoNext}
-                  aria-label="Show later events"
+                  aria-label="Show next events"
                 >
-                  Later →
+                  Next →
                 </button>
               </div>
             </>
@@ -183,20 +149,23 @@ const formatLabel: Record<string, string> = {
 };
 
 const EventRow: React.FC<EventRowProps> = ({ event }) => {
-  const badgeLabel = event.status === 'past' ? 'Past event' : event.status === 'today' ? 'Today' : 'Upcoming';
+  const badgeLabel = event.status === 'past' ? 'Past' : event.status === 'today' ? 'Today' : 'Upcoming';
   const badgeClass = `events-badge events-badge--${event.status}`;
-  const dateLabel = format(event.startDate, 'EEE, MMM d');
+  const dateLabel = formatEventDate(event);
   const timeLabel = formatTimeWindow(event);
 
   return (
-    <li className={`events-item ${event.status === 'past' ? 'events-item--past' : ''}`}>
+    <li className={`events-item ${event.status === 'past' ? 'events-item--past' : 'events-item--upcoming'}`}>
       <div className="events-item-top">
         <div>
           <p className="events-item-date">{dateLabel}</p>
           <p className="events-item-time">{timeLabel}</p>
         </div>
         <div className="events-badges">
-          <span className={badgeClass}>{badgeLabel}</span>
+          <span className={badgeClass}>
+            {event.status !== 'past' && <span className="events-badge-dot" aria-hidden="true" />}
+            {badgeLabel}
+          </span>
           {event.format && (
             <span className={`events-badge events-badge--format events-badge--${event.format}`}>
               {formatLabel[event.format]}

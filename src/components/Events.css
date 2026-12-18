@@ -73,6 +73,10 @@
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
 }
 
+.events-item--upcoming {
+    border-left: 3px solid var(--color-link);
+}
+
 .events-item--past {
     background-color: var(--color-bg);
     border-style: dashed;
@@ -136,23 +140,38 @@
 }
 
 .events-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
     font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     padding: 0.3rem 0.75rem;
     border-radius: 999px;
     border: 1px solid transparent;
+    line-height: 1.2;
+}
+
+.events-badge-dot {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 999px;
+    background-color: currentColor;
+    flex-shrink: 0;
 }
 
 .events-badge--upcoming {
-    background-color: rgba(36, 45, 87, 0.1);
+    background-color: rgba(36, 45, 87, 0.08);
     color: var(--color-link);
     border-color: var(--color-link);
+    font-weight: var(--weight-bold);
 }
 
 .events-badge--today {
     background-color: var(--color-button-bg);
-    color: white;
+    color: #ffffff;
+    border-color: var(--color-button-bg);
+    font-weight: var(--weight-bold);
 }
 
 .events-badge--past {
@@ -166,30 +185,63 @@
 }
 
 .events-badge--in-person {
-    background-color: rgba(34, 139, 34, 0.1);
-    color: #228b22;
-    border-color: #228b22;
+    background-color: rgba(20, 99, 20, 0.08);
+    color: #146314;
+    border-color: rgba(20, 99, 20, 0.45);
 }
 
 .events-badge--remote {
-    background-color: rgba(70, 130, 180, 0.1);
-    color: #4682b4;
-    border-color: #4682b4;
+    background-color: rgba(31, 88, 135, 0.08);
+    color: #1f5887;
+    border-color: rgba(31, 88, 135, 0.45);
 }
 
 .events-badge--hybrid {
-    background-color: rgba(148, 103, 189, 0.1);
-    color: #9467bd;
-    border-color: #9467bd;
+    background-color: rgba(99, 58, 138, 0.08);
+    color: #633a8a;
+    border-color: rgba(99, 58, 138, 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+    .events-badge--upcoming {
+        background-color: rgba(160, 168, 224, 0.14);
+        color: var(--color-link);
+        border-color: var(--color-link);
+    }
+
+    .events-badge--in-person {
+        background-color: rgba(127, 209, 127, 0.12);
+        color: #8ee08e;
+        border-color: rgba(127, 209, 127, 0.45);
+    }
+
+    .events-badge--remote {
+        background-color: rgba(130, 184, 232, 0.12);
+        color: #93c5f0;
+        border-color: rgba(130, 184, 232, 0.45);
+    }
+
+    .events-badge--hybrid {
+        background-color: rgba(199, 166, 235, 0.12);
+        color: #d2b6f0;
+        border-color: rgba(199, 166, 235, 0.45);
+    }
 }
 
 .events-controls {
     margin-top: 1.5rem;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: 0.75rem 1rem;
     justify-content: center;
     align-items: center;
+}
+
+.events-pagination-status {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
 }
 
 .events-button {
@@ -200,12 +252,13 @@
     padding: 0.4rem 1rem;
     font-size: var(--text-xs);
     cursor: pointer;
-    transition: background-color 150ms ease, color 150ms ease;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
 }
 
 .events-button:hover:not(:disabled) {
-    background-color: var(--color-link);
-    color: white;
+    background-color: var(--color-button-bg);
+    border-color: var(--color-button-bg);
+    color: #ffffff;
 }
 
 .events-button:disabled {
@@ -217,4 +270,47 @@
     font-size: var(--text-xs);
     color: var(--color-text-muted);
     margin: 0;
+}
+
+.events-dots {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.events-dot {
+    position: relative;
+    padding: 0.35rem 0.2rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.events-dot::after {
+    content: "";
+    display: block;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 999px;
+    background-color: var(--color-border);
+    transition: width 150ms ease, background-color 150ms ease;
+}
+
+.events-dot:hover::after {
+    background-color: var(--color-text-muted);
+}
+
+.events-dot--active::after {
+    width: 1.1rem;
+    background-color: var(--color-link);
+}
+
+.events-dot:focus-visible,
+.events-button:focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+    border-radius: 999px;
 }

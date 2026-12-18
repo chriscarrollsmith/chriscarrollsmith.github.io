@@ -70,5 +70,16 @@
         "location": "RPI, Troy, NY",
         "eventUrl": "https://hvtechfest.com/session/session-2-three-tracks",
         "videoUrl": "https://www.youtube.com/watch?v=IueBHQPR2zY"
+    },
+    {
+        "title": "Building a Multiplayer Game with Sandboxed Cursor Cloud Agents — Albany CanCode",
+        "start": "2026-07-23",
+        "format": "remote",
+        "videoUrl": "https://www.youtube.com/watch?v=bQl3iidMn7Q"
+    },
+    {
+        "title": "What It Means to Build Software in the Age of AI — Albany CanCode",
+        "start": "2026-11-10",
+        "format": "remote"
     }
 ]
