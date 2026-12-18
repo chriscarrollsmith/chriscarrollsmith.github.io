@@ -49,6 +49,11 @@ export interface HeroImage {
 
 export type EventFormat = 'in-person' | 'remote' | 'hybrid';
 
+export interface EventLink {
+  label: string;
+  url: string;
+}
+
 export interface EventItem {
   title: string;
   start: string;
@@ -60,6 +65,7 @@ export interface EventItem {
   videoUrl?: string;
   slidesUrl?: string;
   codeUrl?: string;
+  links?: EventLink[];
 }
 
 export interface Education {

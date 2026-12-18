@@ -87,6 +87,12 @@
         "start": "2026-11-29",
         "format": "hybrid",
         "location": "Tech Valley Center of Gravity, 30 3rd St, Troy, NY",
-        "eventUrl": "https://www.meetup.com/capital-region-policy-lab/events/317552835/"
+        "eventUrl": "https://www.meetup.com/capital-region-policy-lab/events/317552835/",
+        "links": [
+            {
+                "label": "Public comment",
+                "url": "https://bsky.app/profile/chriscarrollsmith.bsky.social/post/3n3iyldlc6k2k"
+            }
+        ]
     }
 ]

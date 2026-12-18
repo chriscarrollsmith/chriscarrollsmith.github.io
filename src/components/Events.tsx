@@ -177,7 +177,7 @@ const EventRow: React.FC<EventRowProps> = ({ event }) => {
       {event.location && (
         <p className="events-item-location">{event.location}</p>
       )}
-      {(event.eventUrl || event.meetingUrl || event.videoUrl || event.slidesUrl || event.codeUrl) && (
+      {(event.eventUrl || event.meetingUrl || event.videoUrl || event.slidesUrl || event.codeUrl || (event.links && event.links.length > 0)) && (
         <div className="events-meta">
           {event.eventUrl && (
             <a className="events-link" href={event.eventUrl} target="_blank" rel="noreferrer">
@@ -204,6 +204,11 @@ const EventRow: React.FC<EventRowProps> = ({ event }) => {
               Code
             </a>
           )}
+          {event.links?.map(link => (
+            <a key={`${link.label}-${link.url}`} className="events-link" href={link.url} target="_blank" rel="noreferrer">
+              {link.label}
+            </a>
+          ))}
         </div>
       )}
     </li>
