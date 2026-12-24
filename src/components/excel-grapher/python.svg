@@ -6,15 +6,17 @@
     <text x="86" y="82">debt.py</text>
   </g>
   <g text-anchor="middle" fill="#92a5bf" font-size="18">
-    <text x="36" y="149">1</text><text x="36" y="183">2</text>
-    <text x="36" y="217">3</text><text x="36" y="251">4</text>
-    <text x="36" y="285">5</text><text x="36" y="319">6</text>
+    <text x="36" y="139">1</text><text x="36" y="169">2</text>
+    <text x="36" y="199">3</text><text x="36" y="229">4</text>
+    <text x="36" y="259">5</text><text x="36" y="289">6</text>
+    <text x="36" y="319">7</text>
   </g>
-  <text x="82" y="149"><tspan fill="#e1adff">def</tspan> <tspan fill="#84ead1">closing_debt</tspan>(</text>
-  <text x="132" y="183"><tspan fill="#85c6ff">opening</tspan>, rate, spending, revenue</text>
-  <text x="82" y="217">):</text>
-  <text x="132" y="251"><tspan fill="#c8abff">interest</tspan> = <tspan fill="#85c6ff">opening</tspan> * rate</text>
-  <text x="132" y="285"><tspan fill="#ffbd85">deficit</tspan> = spending - revenue</text>
+  <text x="82" y="139"><tspan fill="#e1adff">def</tspan> <tspan fill="#84ead1">closing_debt</tspan>(</text>
+  <text x="132" y="169"><tspan fill="#85c6ff">opening</tspan>: float, rate: float,</text>
+  <text x="132" y="199">spending: float, revenue: float,</text>
+  <text x="82" y="229">) -&gt; float:</text>
+  <text x="132" y="259"><tspan fill="#c8abff">interest</tspan> = <tspan fill="#85c6ff">opening</tspan> * rate</text>
+  <text x="132" y="289"><tspan fill="#ffbd85">deficit</tspan> = spending - revenue</text>
   <text x="132" y="319"><tspan fill="#e1adff">return</tspan> <tspan fill="#85c6ff">opening</tspan> + <tspan fill="#c8abff">interest</tspan> + <tspan fill="#ffbd85">deficit</tspan></text>
   <g class="foreground">
     <rect x="63" y="348" width="470" height="98" rx="10" fill="#0c222a" stroke="#84ead1" stroke-width="1.5"/>
