@@ -42,8 +42,8 @@ const stages = [
       <p class="home-kicker">02 / Flagship Engineering</p>
       <h2 id="grapher-title">excel-grapher</h2>
       <p class="description">
-        With Teal Insights, we built a Python library that brings the logic of Excel
-        debt models into SovTech.
+        With Teal Insights, we built this library to turn sovereign debt models in
+        Excel into Python code for SovTech.
       </p>
 
       <nav aria-label="Follow a debt calculation">
@@ -176,7 +176,7 @@ const stages = [
     opacity: 0;
   }
 
-  h3 .number, a[aria-current] {
+  h3 .number, nav a[aria-current], nav a:hover, nav a:focus-visible {
     color: var(--mint);
   }
 
@@ -198,6 +198,7 @@ const stages = [
   }
 
   figure {
+    --depth: 1rem;
     position: relative;
     display: grid;
     align-content: center;
@@ -221,6 +222,10 @@ const stages = [
   }
 
   @media (min-width: 1024px) and (min-height: 680px) {
+    #sovtech, figure {
+      scroll-margin-top: -1.25rem;
+    }
+
     #sovtech {
       padding-block: 0;
     }
@@ -232,13 +237,14 @@ const stages = [
     }
 
     .story-intro, figure {
-      min-height: calc(100svh - 4.5rem);
+      --depth: 9svh;
+      min-height: calc(100svh - 3.25rem);
       margin-top: 0;
     }
 
     .story-intro {
       position: sticky;
-      top: 4.5rem;
+      top: 3.25rem;
       align-self: start;
       display: flex;
       flex-direction: column;
@@ -265,20 +271,24 @@ const stages = [
         view-timeline-name: --stage;
       }
 
-      figure :global(svg), figure :global(.foreground) {
+      figure > *, figure :global(.foreground), figure :global(.back-sheets) {
         animation: drift linear both;
         animation-timeline: --stage;
       }
 
+      figure :global(.back-sheets) {
+        --depth: 12%;
+      }
+
       figure :global(.foreground) {
         animation-direction: reverse;
-        --depth: 8%;
+        --depth: 3%;
       }
     }
   }
 
   @keyframes drift {
-    from { transform: translateY(calc(-1 * var(--depth, 14%))); }
-    to { transform: translateY(var(--depth, 14%)); }
+    from { transform: translateY(calc(-1 * var(--depth))); }
+    to { transform: translateY(var(--depth)); }
   }
 </style>
