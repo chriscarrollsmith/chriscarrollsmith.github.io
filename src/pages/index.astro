@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeaderAstro from '../components/HeaderAstro.astro';
-import SovTechPipeline from '../components/SovTechPipeline';
+import SovTechPipeline from '../components/SovTechPipeline.astro';
 import DevFestFacade from '../components/DevFestFacade';
 import Events from '../components/Events';
 import ContactForm from '../components/ContactForm';
@@ -107,53 +107,7 @@ import '../components/HomeSpreads.css';
       </section>
 
       <!-- 3. FLAGSHIP ENGINEERING: EXCEL-GRAPHER & SOVTECH -->
-      <section class="home-spread home-spread--dark" id="sovtech">
-        <div class="home-container">
-          <header class="home-section-header">
-            <p class="home-kicker">02 / Flagship Engineering</p>
-            <h2 class="home-display-heading">
-              Turning sovereign debt spreadsheets into interpretable Python.
-            </h2>
-          </header>
-
-          <p class="home-lead">
-            With Teal Insights, we built <strong>excel-grapher</strong>—a full Excel emulator in
-            Python and a transpiler that extracts workbook logic into a standalone, readable Python
-            library powering <strong>SovTech</strong>, software for ministries of finance in
-            developing countries to analyze sovereign debt sustainability.
-          </p>
-
-          <div class="home-cta-row">
-            <a
-              class="home-btn-primary"
-              href="https://teal-insights.github.io/py-lic-dsf-whitepaper/whitepaper.html"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Read the Whitepaper →
-            </a>
-            <a
-              class="home-btn-ghost"
-              href="https://github.com/Teal-Insights/excel-grapher"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Inspect excel-grapher on GitHub →
-            </a>
-          </div>
-
-          <SovTechPipeline client:load />
-
-          <p class="home-quiet-footnote">
-            Explore my{' '}
-            <a href="https://github.com/chriscarrollsmith" target="_blank" rel="noreferrer">
-              GitHub
-            </a>{' '}
-            for more projects, including open-source web development and ETL tools, or browse my
-            full <a href="/cv">CV</a>.
-          </p>
-        </div>
-      </section>
+      <SovTechPipeline />
 
       <!-- 4. THINKING, TALKS & 2027 VISION -->
       <section class="home-spread home-spread--ideas" id="ideas">

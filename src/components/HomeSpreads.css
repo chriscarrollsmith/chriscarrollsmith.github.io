@@ -48,7 +48,6 @@
   color: var(--home-accent);
 }
 
-.home-spread--dark .home-kicker,
 .home-spread--contact .home-kicker {
   color: var(--home-accent-soft);
 }
@@ -71,7 +70,6 @@
   color: var(--home-ink-muted);
 }
 
-.home-spread--dark .home-lead,
 .home-spread--contact .home-lead {
   color: var(--home-light-muted);
 }
@@ -289,211 +287,6 @@
 
 .home-chapter a {
   color: var(--home-accent);
-}
-
-/* ==========================================================================
-   3. Flagship Engineering: excel-grapher & SovTech (#sovtech)
-   ========================================================================== */
-.home-spread--dark {
-  background-color: var(--home-obsidian);
-  background-image:
-    linear-gradient(rgba(154, 167, 224, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(154, 167, 224, 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
-  color: var(--home-light-text);
-}
-
-.home-cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.85rem;
-  margin-top: 2rem;
-}
-
-.home-btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.4rem;
-  border-radius: 4px;
-  background: var(--home-light-text);
-  color: var(--home-obsidian) !important;
-  text-decoration: none;
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 600;
-  transition: transform 150ms ease, background-color 150ms ease;
-}
-
-.home-btn-primary:hover {
-  background: #ffffff;
-  color: var(--home-obsidian) !important;
-  transform: translateY(-1px);
-}
-
-.home-btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.4rem;
-  border-radius: 4px;
-  border: 1px solid rgba(244, 242, 236, 0.35);
-  color: var(--home-light-text) !important;
-  text-decoration: none;
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 400;
-  transition: border-color 150ms ease, background-color 150ms ease;
-}
-
-.home-btn-ghost:hover {
-  border-color: var(--home-light-text);
-  background: rgba(244, 242, 236, 0.08);
-  color: #ffffff !important;
-}
-
-/* Interactive Pipeline Explorer */
-.home-pipeline {
-  margin-top: 3rem;
-  border: 1px solid var(--home-obsidian-border);
-  border-radius: 8px;
-  background: rgba(14, 19, 30, 0.9);
-  overflow: hidden;
-}
-
-.home-pipeline-tabs {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  border-bottom: 1px solid var(--home-obsidian-border);
-}
-
-.home-pipeline-tab {
-  appearance: none;
-  background: transparent;
-  border: none;
-  border-bottom: 2px solid transparent;
-  color: var(--home-light-muted);
-  padding: 1rem 1.15rem;
-  text-align: left;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
-}
-
-.home-pipeline-tab:hover {
-  background: rgba(255, 255, 255, 0.04);
-  color: #ffffff;
-}
-
-.home-pipeline-tab:focus-visible {
-  outline: 2px solid var(--home-accent-soft);
-  outline-offset: -2px;
-}
-
-.home-pipeline-tab.is-active {
-  background: rgba(154, 167, 224, 0.14);
-  color: #ffffff;
-  border-bottom-color: var(--home-accent-soft);
-}
-
-.home-pipeline-step {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  color: var(--home-accent-soft);
-}
-
-.home-pipeline-label {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 400;
-}
-
-.home-pipeline-panel {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-  padding: 1.75rem;
-  align-items: center;
-}
-
-.home-pipeline-stage-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--home-accent-soft);
-  margin: 0 0 0.75rem;
-}
-
-.home-pipeline-summary {
-  font-size: 1.25rem;
-  line-height: 1.6;
-  color: var(--home-light-text);
-  margin: 0 0 1rem;
-}
-
-.home-pipeline-caption {
-  font-size: 1rem;
-  font-style: italic;
-  color: var(--home-light-muted);
-  margin: 0;
-}
-
-.home-code-frame {
-  border: 1px solid rgba(154, 167, 224, 0.22);
-  border-radius: 6px;
-  background: #080b12;
-  overflow: hidden;
-}
-
-.home-code-header {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.65rem 1rem;
-  background: rgba(255, 255, 255, 0.04);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.home-code-dots {
-  display: inline-flex;
-  gap: 0.35rem;
-}
-
-.home-code-dots span {
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 50%;
-  background: rgba(244, 242, 236, 0.25);
-}
-
-.home-code-title {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--home-light-muted);
-}
-
-.home-code-body {
-  margin: 0;
-  padding: 1.25rem;
-  overflow-x: auto;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  line-height: 1.65;
-  color: #e4e9ff;
-}
-
-.home-quiet-footnote {
-  margin-top: 2.25rem;
-  font-size: 1.05rem;
-  color: var(--home-light-muted);
-}
-
-.home-quiet-footnote a {
-  color: var(--home-light-text);
 }
 
 /* ==========================================================================
@@ -1003,10 +796,6 @@
     padding: 6.5rem 2rem;
   }
 
-  .home-pipeline-tabs {
-    grid-template-columns: repeat(4, 1fr);
-  }
-
   .events-item {
     grid-template-columns: 11rem 1fr;
   }
@@ -1017,11 +806,6 @@
     grid-template-columns: 1.15fr 0.85fr;
     gap: 3.5rem;
     align-items: stretch;
-  }
-
-  .home-pipeline-panel {
-    grid-template-columns: 0.95fr 1.05fr;
-    padding: 2.25rem;
   }
 
   .home-keynote-grid {

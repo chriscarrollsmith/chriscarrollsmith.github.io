@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 460" font-family="monospace" font-size="20" fill="#bbcae0">
+  <defs>
+    <linearGradient id="difference" x2="0" y2="1">
+      <stop stop-color="#84ead1" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#84ead1" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <text x="64" y="45" fill="#edf4ff" font-family="Arial, sans-serif" font-size="24">Closing debt</text>
+  <path d="M64 70H494M64 130H494M64 190H494M64 250H494M64 310H494M64 370H494" fill="none" stroke="#40516a" stroke-dasharray="4 6"/>
+  <path d="M64 70V370H494" fill="none" stroke="#7384a0"/>
+  <g text-anchor="end">
+    <text x="50" y="77">110</text>
+    <text x="50" y="137">100</text>
+    <text x="50" y="197">90</text>
+    <text x="50" y="257">80</text>
+    <text x="50" y="317">70</text>
+    <text x="50" y="377">60</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="64" y="404">0</text><text x="150" y="404">1</text>
+    <text x="236" y="404">2</text><text x="322" y="404">3</text>
+    <text x="408" y="404">4</text><text x="494" y="404">5</text>
+    <text x="279" y="445" font-family="Arial, sans-serif">Year</text>
+  </g>
+  <path d="M64 370L150 322L236 269L322 211L408 147L494 77V204L408 241L322 275L236 309L150 340Z" fill="url(#difference)"/>
+  <g fill="#85c6ff">
+    <path d="M64 370L150 340L236 309L322 275L408 241L494 204" fill="none" stroke="#85c6ff" stroke-width="4" stroke-dasharray="9 6"/>
+    <circle cx="150" cy="340" r="6"/><circle cx="236" cy="309" r="6"/>
+    <circle cx="322" cy="275" r="6"/><circle cx="408" cy="241" r="6"/><circle cx="494" cy="204" r="6"/>
+    <text x="516" y="212" font-size="28">87.6</text>
+    <text x="516" y="238">at 5%</text>
+  </g>
+  <g fill="#84ead1">
+    <path d="M64 370L150 322L236 269L322 211L408 147L494 77" fill="none" stroke="#84ead1" stroke-width="4"/>
+    <circle cx="64" cy="370" r="6"/><circle cx="150" cy="322" r="6"/><circle cx="236" cy="269" r="6"/>
+    <circle cx="322" cy="211" r="6"/><circle cx="408" cy="147" r="6"/><circle cx="494" cy="77" r="6"/>
+    <text x="516" y="85" font-size="28">108.8</text>
+    <text x="516" y="111">at 10%</text>
+  </g>
+</svg>

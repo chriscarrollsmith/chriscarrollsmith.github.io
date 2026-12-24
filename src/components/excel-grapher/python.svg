@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 460" fill="#edf4ff" font-family="monospace" font-size="20">
+  <rect x="10" y="45" width="580" height="318" rx="12" stroke="#576e8b" fill="#111d30"/>
+  <path d="M10 104H590M61 104V363" stroke="#3b4d66"/>
+  <g font-size="20">
+    <text x="32" y="82" fill="#84ead1">&lt;/&gt;</text>
+    <text x="86" y="82">debt.py</text>
+  </g>
+  <g text-anchor="middle" fill="#92a5bf" font-size="18">
+    <text x="36" y="149">1</text><text x="36" y="183">2</text>
+    <text x="36" y="217">3</text><text x="36" y="251">4</text>
+    <text x="36" y="285">5</text><text x="36" y="319">6</text>
+  </g>
+  <text x="82" y="149"><tspan fill="#e1adff">def</tspan> <tspan fill="#84ead1">closing_debt</tspan>(</text>
+  <text x="132" y="183"><tspan fill="#85c6ff">opening</tspan>, rate, spending, revenue</text>
+  <text x="82" y="217">):</text>
+  <text x="132" y="251"><tspan fill="#c8abff">interest</tspan> = <tspan fill="#85c6ff">opening</tspan> * rate</text>
+  <text x="132" y="285"><tspan fill="#ffbd85">deficit</tspan> = spending - revenue</text>
+  <text x="132" y="319"><tspan fill="#e1adff">return</tspan> <tspan fill="#85c6ff">opening</tspan> + <tspan fill="#c8abff">interest</tspan> + <tspan fill="#ffbd85">deficit</tspan></text>
+  <g class="foreground">
+    <rect x="63" y="348" width="470" height="98" rx="10" fill="#0c222a" stroke="#84ead1" stroke-width="1.5"/>
+    <text x="85" y="388">closing_debt(60, <tspan fill="#85c6ff">.05</tspan>, 20, 18)</text>
+    <text x="85" y="423">closing_debt(60, <tspan fill="#84ead1">.10</tspan>, 20, 18)</text>
+    <text x="462" y="388" fill="#85c6ff">→ 65</text>
+    <text x="462" y="423" fill="#84ead1">→ 68</text>
+  </g>
+</svg>

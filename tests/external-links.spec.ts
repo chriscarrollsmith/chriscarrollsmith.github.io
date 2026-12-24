@@ -141,6 +141,12 @@ test.describe('External Links Validation', () => {
     'scribert.com',      // Intermittent fetch failures / timeouts in CI
   ];
 
+  // Verified public pages that reject the link checker's requests.
+  const skippedUrls = new Set([
+    'https://bsky.app/profile/chriscarrollsmith.bsky.social/post/3n3iyldlc6k2k', // HEAD returns 404, GET returns 200
+    'https://orcid.org/0009-0008-1756-612X', // Automated requests receive a 403 challenge
+  ]);
+
   // Increase timeout for external link validation (checking many URLs)
   test.setTimeout(120000); // 2 minutes
 
@@ -171,8 +177,9 @@ test.describe('External Links Validation', () => {
       }
     }
 
-    // Filter out bot-blocking domains
     const urlsToCheck = Array.from(uniqueUrls.entries()).filter(([url]) => {
+      if (skippedUrls.has(url)) return false;
+
       try {
         const urlObj = new URL(url);
         const hostname = urlObj.hostname.toLowerCase();
