@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 460" fill="#edf4ff" font-family="Arial, sans-serif" font-size="21" text-anchor="middle">
+  <defs>
+    <marker id="reads" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10L3 5Z" fill="#aac0dc"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="#aac0dc" stroke-width="2" marker-end="url(#reads)">
+    <path d="M277 101C277 155 223 141 223 191"/>
+    <path d="M338 101C338 153 454 135 454 191"/>
+    <path d="M226 60C22 60 72 183 72 354"/>
+    <path d="M199 271C199 320 100 297 100 354"/>
+    <path d="M245 271C245 310 228 316 228 354"/>
+    <path d="M431 271C431 316 374 311 374 354"/>
+    <path d="M478 271C478 316 522 311 522 354"/>
+  </g>
+  <g stroke-width="2">
+    <rect x="202" y="20" width="196" height="81" rx="11" fill="#153b3c" stroke="#84ead1"/>
+    <rect x="140" y="194" width="166" height="77" rx="10" fill="#2c2646" stroke="#c8abff"/>
+    <rect x="357" y="194" width="194" height="77" rx="10" fill="#382a25" stroke="#ffbd85"/>
+    <g fill="#172d46" stroke="#85c6ff" stroke-width="1.5">
+      <rect x="6" y="357" width="160" height="78" rx="10"/>
+      <rect x="178" y="357" width="100" height="78" rx="10"/>
+      <rect x="306" y="357" width="136" height="78" rx="10"/>
+      <rect x="454" y="357" width="136" height="78" rx="10"/>
+    </g>
+  </g>
+  <text x="300" y="53">Closing debt</text>
+  <text x="223" y="225">Interest</text>
+  <text x="454" y="225">Primary deficit</text>
+  <text x="86" y="388">Opening debt</text>
+  <text x="228" y="388">Rate</text>
+  <text x="374" y="388">Spending</text>
+  <text x="522" y="388">Revenue</text>
+  <g font-family="monospace" font-size="19" fill="#85c6ff">
+    <text x="300" y="83" fill="#84ead1">B8 · 65</text>
+    <text x="223" y="254" fill="#c8abff">B4 · 3</text>
+    <text x="454" y="254" fill="#ffbd85">B7 · 2</text>
+    <text x="86" y="417">B2 · 60</text>
+    <text x="228" y="417">B3 · 5%</text>
+    <text x="374" y="417">B5 · 20</text>
+    <text x="522" y="417">B6 · 18</text>
+  </g>
+</svg>

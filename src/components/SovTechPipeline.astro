@@ -1,0 +1,284 @@
+---
+import Workbook from './excel-grapher/workbook.svg';
+import Dependencies from './excel-grapher/dependencies.svg';
+import Forecast from './excel-grapher/forecast.svg';
+import Python from './excel-grapher/python.svg';
+
+const stages = [
+  {
+    id: 'extract',
+    title: 'Extract formulas',
+    image: Workbook,
+    alt: 'Debt worksheet: B8 adds opening debt (60), interest (3) and the primary deficit (2) to get 65.',
+    caption: 'Start with one result. Follow every formula behind it, even across worksheets.',
+  },
+  {
+    id: 'visualize',
+    title: 'Visualize dependencies',
+    image: Dependencies,
+    alt: 'Closing debt depends on opening debt, interest and the deficit. Interest depends on opening debt and the rate. The deficit depends on spending and revenue.',
+    caption: 'Each arrow points to a cell the formula reads. Opening debt feeds two calculations.',
+  },
+  {
+    id: 'emulate',
+    title: 'Emulate Excel',
+    image: Forecast,
+    alt: 'Starting at 60, debt reaches 87.6 after five years at 5% interest, or 108.8 at 10%, with a primary deficit of 2 each year.',
+    caption: 'Double the interest rate. The Python emulator recalculates five years of debt without opening Excel.',
+  },
+  {
+    id: 'transpile',
+    title: 'Transpile to Python',
+    image: Python,
+    alt: 'Python example: closing debt equals opening debt plus interest plus the primary deficit. A 5% rate returns 65; 10% returns 68.',
+    caption: 'Give the cells meaningful names and export the model as a standalone Python library.',
+  },
+];
+---
+
+<section class="home-spread" id="sovtech" aria-labelledby="grapher-title">
+  <div class="home-container story">
+    <header class="story-intro">
+      <p class="home-kicker">02 / Flagship Engineering</p>
+      <h2 id="grapher-title">excel-grapher</h2>
+      <p class="description">
+        With Teal Insights, we built a Python library that brings the logic of Excel
+        debt models into SovTech.
+      </p>
+
+      <nav aria-label="Follow a debt calculation">
+        {stages.map(({ id, title }, index) => (
+          // eslint-disable-next-line react/jsx-key
+          <a href={`#${id}`}>
+            <span class="number">0{index + 1}</span>
+            {title}
+            <span class="pointer" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </nav>
+
+      <div class="sources">
+        <a href="https://teal-insights.github.io/py-lic-dsf-whitepaper/whitepaper.html" target="_blank" rel="noreferrer">
+          White paper <span aria-hidden="true">↗</span>
+        </a>
+        <a href="https://github.com/Teal-Insights/excel-grapher" target="_blank" rel="noreferrer">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="illustrations">
+      {stages.map(({ id, title, image: Image, alt, caption }, index) => (
+        // eslint-disable-next-line react/jsx-key
+        <figure id={id}>
+          <h3><span class="number">0{index + 1}</span>{title}</h3>
+          <Image role="img" aria-label={alt} />
+          <figcaption>{caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const links = document.querySelectorAll<HTMLAnchorElement>('#sovtech nav a');
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      for (const link of links) {
+        if (link.hash === `#${entry.target.id}`) link.setAttribute('aria-current', 'step');
+        else link.removeAttribute('aria-current');
+      }
+    }
+  }, { rootMargin: '-48% 0px -48%' });
+
+  document.querySelectorAll('#sovtech figure').forEach((figure) => observer.observe(figure));
+</script>
+
+<style>
+  #sovtech {
+    --mint: #84ead1;
+    background: var(--home-obsidian);
+    color: var(--home-light-text);
+  }
+
+  .story {
+    max-width: 68rem;
+  }
+
+  .home-kicker {
+    color: var(--mint);
+    font-size: clamp(0.65rem, 1.15vw, 0.8rem);
+  }
+
+  h2 {
+    font-size: clamp(2.6rem, 5.65vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  .description, figcaption {
+    margin: 1rem 0 0;
+    color: var(--home-light-muted);
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+
+  .sources {
+    display: flex;
+    gap: 1.4rem;
+    margin-top: 1.4rem;
+    font-size: 1.05rem;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .sources a {
+    border-bottom: 1px solid var(--home-light-muted);
+  }
+
+  .sources span, a:hover, a:focus-visible {
+    color: var(--mint);
+  }
+
+  nav {
+    display: none;
+    margin-top: clamp(1rem, 4vh, 2.5rem);
+    border-bottom: 1px solid var(--home-obsidian-border);
+  }
+
+  nav a, h3 {
+    display: flex;
+    align-items: center;
+    border-top: 1px solid var(--home-obsidian-border);
+    padding: 0.52rem 0;
+    font-size: clamp(1.12rem, 2vw, 1.55rem);
+    line-height: 1.3;
+  }
+
+  nav a {
+    color: var(--home-light-muted);
+  }
+
+  .number {
+    font: 0.78rem var(--font-mono);
+    letter-spacing: 0.08em;
+    margin-right: 1rem;
+  }
+
+  .pointer {
+    margin-left: auto;
+    opacity: 0;
+  }
+
+  h3 .number, a[aria-current] {
+    color: var(--mint);
+  }
+
+  a[aria-current] .pointer, a:hover .pointer, a:focus-visible .pointer {
+    opacity: 1;
+  }
+
+  .illustrations {
+    position: relative;
+  }
+
+  .illustrations::before {
+    content: "";
+    position: absolute;
+    inset: 0 -12%;
+    background: radial-gradient(circle, #98b6dc38 1px, transparent 1.5px) center / 24px 24px;
+    mask-image: linear-gradient(to right, transparent, black 25% 75%, transparent);
+    pointer-events: none;
+  }
+
+  figure {
+    position: relative;
+    display: grid;
+    align-content: center;
+    margin: 3rem auto 0;
+    max-width: 36rem;
+  }
+
+  figure :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 1rem auto 0;
+    overflow: visible;
+  }
+
+  figcaption {
+    text-align: center;
+    margin-inline: auto;
+    max-width: 42ch;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 1024px) and (min-height: 680px) {
+    #sovtech {
+      padding-block: 0;
+    }
+
+    .story {
+      display: grid;
+      grid-template-columns: 36% 58%;
+      justify-content: space-between;
+    }
+
+    .story-intro, figure {
+      min-height: calc(100svh - 4.5rem);
+      margin-top: 0;
+    }
+
+    .story-intro {
+      position: sticky;
+      top: 4.5rem;
+      align-self: start;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    nav {
+      display: block;
+    }
+
+    h3 {
+      display: none;
+    }
+
+    figure :global(svg) {
+      max-height: 58svh;
+      margin-top: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      figure {
+        view-timeline-name: --stage;
+      }
+
+      figure :global(svg), figure :global(.foreground) {
+        animation: drift linear both;
+        animation-timeline: --stage;
+      }
+
+      figure :global(.foreground) {
+        animation-direction: reverse;
+        --depth: 8%;
+      }
+    }
+  }
+
+  @keyframes drift {
+    from { transform: translateY(calc(-1 * var(--depth, 14%))); }
+    to { transform: translateY(var(--depth, 14%)); }
+  }
+</style>

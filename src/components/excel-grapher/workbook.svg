@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 460" font-family="Arial, sans-serif" font-size="21" fill="#eaf1fa">
+  <defs>
+    <linearGradient id="sheet" x2="0.8" y2="1">
+      <stop stop-color="#273952"/>
+      <stop offset="1" stop-color="#111b2c"/>
+    </linearGradient>
+    <pattern id="cells" width="92" height="38" patternUnits="userSpaceOnUse">
+      <path d="M92 0H0V38" fill="none" stroke="#728db8" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <g stroke="#587498">
+    <rect x="118" y="16" width="450" height="313" rx="10" fill="#172842"/>
+    <rect x="118" y="16" width="450" height="313" rx="10" fill="url(#cells)" opacity=".65"/>
+    <rect x="83" y="42" width="450" height="313" rx="10" fill="url(#sheet)"/>
+    <rect x="83" y="42" width="450" height="313" rx="10" fill="url(#cells)"/>
+  </g>
+  <rect x="42" y="70" width="456" height="326" rx="10" fill="url(#sheet)" stroke="#96aeca" stroke-width="1.5"/>
+  <path d="M42 109H498V80Q498 70 488 70H52Q42 70 42 80Z" fill="#aecaff" opacity=".1"/>
+  <path d="M42 109H498M42 150H498M42 191H498M42 232H498M42 273H498M42 314H498M42 355H498M90 70V396M352 70V396"
+        stroke="#556b87" fill="none"/>
+  <g font-family="monospace" text-anchor="middle" fill="#b9cce4" font-size="18">
+    <text x="221" y="96">A</text><text x="425" y="96">B</text>
+    <text x="66" y="136">2</text><text x="66" y="177">3</text>
+    <text x="66" y="218">4</text><text x="66" y="259">5</text>
+    <text x="66" y="300">6</text><text x="66" y="341">7</text>
+    <text x="66" y="382">8</text>
+  </g>
+  <g transform="translate(107 0)">
+    <text y="137">Opening debt</text>
+    <text y="178">Interest rate</text>
+    <text y="219">Interest</text>
+    <text y="260">Spending</text>
+    <text y="301">Revenue</text>
+    <text y="342">Primary deficit</text>
+    <text y="383" fill="#84ead1">Closing debt</text>
+  </g>
+  <g fill-opacity=".14" stroke-width="2">
+    <rect x="352" y="109" width="146" height="41" stroke="#85c6ff" fill="#85c6ff"/>
+    <rect x="352" y="191" width="146" height="41" stroke="#c8abff" fill="#c8abff"/>
+    <rect x="352" y="314" width="146" height="41" stroke="#ffbd85" fill="#ffbd85"/>
+    <rect x="352" y="355" width="146" height="41" stroke="#84ead1" fill="#84ead1" stroke-width="3"/>
+  </g>
+  <g transform="translate(425 0)" text-anchor="middle" font-family="monospace">
+    <text y="137" fill="#85c6ff">60</text>
+    <text y="178">5%</text>
+    <text y="219" fill="#c8abff">=B2*B3</text>
+    <text y="260">20</text>
+    <text y="301">18</text>
+    <text y="342" fill="#ffbd85">=B5-B6</text>
+    <text y="383" fill="#84ead1">65</text>
+  </g>
+  <g class="foreground">
+    <rect x="494" y="392" width="8" height="8" fill="#84ead1"/>
+    <rect x="232" y="405" width="338" height="54" rx="7" fill="#0a1624" stroke="#84ead1" stroke-width="2"/>
+    <text x="251" y="441" fill="#84ead1" font-size="26" font-style="italic" font-family="Georgia,serif">ƒx</text>
+    <path d="M295 416V448" stroke="#59758a"/>
+    <text x="316" y="441" font-family="monospace" font-size="26">= <tspan fill="#85c6ff">B2</tspan> + <tspan fill="#c8abff">B4</tspan> + <tspan fill="#ffbd85">B7</tspan></text>
+  </g>
+</svg>
