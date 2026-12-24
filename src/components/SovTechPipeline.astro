@@ -10,28 +10,28 @@ const stages = [
     title: 'Extract formulas',
     image: Workbook,
     alt: 'Debt worksheet: B8 adds opening debt (60), interest (3) and the primary deficit (2) to get 65.',
-    caption: 'Start with one result. Follow every formula behind it, even across worksheets.',
+    caption: 'Select the output cells, and the engine traces the formula chains back to all required inputs.',
   },
   {
     id: 'visualize',
     title: 'Visualize dependencies',
     image: Dependencies,
     alt: 'Closing debt depends on opening debt, interest and the deficit. Interest depends on opening debt and the rate. The deficit depends on spending and revenue.',
-    caption: 'Each arrow points to a cell the formula reads. Opening debt feeds two calculations.',
+    caption: 'A dependency graph shows how formulas connect. Static analysis infers cell types and rules out cycles that no valid input can trigger.',
   },
   {
     id: 'emulate',
     title: 'Emulate Excel',
     image: Forecast,
     alt: 'Starting at 60, debt reaches 87.6 after five years at 5% interest, or 108.8 at 10%, with a primary deficit of 2 each year.',
-    caption: 'Double the interest rate. The Python emulator recalculates five years of debt without opening Excel.',
+    caption: 'The graph doubles as a full Excel formula emulator in Python. Change the inputs and recompute the outputs without Excel.',
   },
   {
     id: 'transpile',
     title: 'Transpile to Python',
     image: Python,
-    alt: 'Python example: closing debt equals opening debt plus interest plus the primary deficit. A 5% rate returns 65; 10% returns 68.',
-    caption: 'Give the cells meaningful names and export the model as a standalone Python library.',
+    alt: 'Python example: closing_debt takes opening debt, interest rate, spending, and revenue as floats and returns a float. A 5% rate returns 65; 10% returns 68.',
+    caption: 'Give cells meaningful names, then export the model as a standalone Python library with readable, statically typed code.',
   },
 ];
 ---
@@ -42,8 +42,9 @@ const stages = [
       <p class="home-kicker">02 / Flagship Engineering</p>
       <h2 id="grapher-title">excel-grapher</h2>
       <p class="description">
-        With Teal Insights, we built this library to turn sovereign debt models in
-        Excel into Python code for SovTech.
+        For Teal Insights, I built a general-purpose, open-source engine that extracts
+        the logic of complex Excel workbooks. You can analyze, visualize, and run
+        that logic or transpile it into readable Python.
       </p>
 
       <nav aria-label="Follow a debt calculation">
@@ -112,7 +113,7 @@ const stages = [
   }
 
   h2 {
-    font-size: clamp(2.6rem, 5.65vw, 4.5rem);
+    font-size: clamp(2.6rem, min(5.65vw, 9svh), 4.5rem);
     font-weight: 300;
     line-height: 1;
     letter-spacing: -0.035em;
@@ -121,7 +122,7 @@ const stages = [
   .description, figcaption {
     margin: 1rem 0 0;
     color: var(--home-light-muted);
-    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    font-size: clamp(1.05rem, min(1.6vw, 3.1svh), 1.25rem);
     line-height: 1.4;
     text-wrap: pretty;
   }
