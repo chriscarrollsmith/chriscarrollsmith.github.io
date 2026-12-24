@@ -10,7 +10,7 @@ const stages = [
     title: 'Extract formulas',
     image: Workbook,
     alt: 'Debt worksheet: B8 adds opening debt (60), interest (3) and the primary deficit (2) to get 65.',
-    caption: 'Choose the output cells. The engine traces each formula chain across worksheets back to every required input.',
+    caption: 'Select the output cells, and the engine traces the formula chains back to all required inputs.',
   },
   {
     id: 'visualize',
@@ -30,7 +30,7 @@ const stages = [
     id: 'transpile',
     title: 'Transpile to Python',
     image: Python,
-    alt: 'Python example: closing_debt takes four floats and returns a float. A 5% rate returns 65; 10% returns 68.',
+    alt: 'Python example: closing_debt takes opening debt, interest rate, spending, and revenue as floats and returns a float. A 5% rate returns 65; 10% returns 68.',
     caption: 'Give cells meaningful names, then export the model as a standalone Python library with readable, statically typed code.',
   },
 ];
@@ -113,7 +113,7 @@ const stages = [
   }
 
   h2 {
-    font-size: clamp(2.6rem, 5.65vw, 4.5rem);
+    font-size: clamp(2.6rem, min(5.65vw, 9svh), 4.5rem);
     font-weight: 300;
     line-height: 1;
     letter-spacing: -0.035em;
@@ -122,7 +122,7 @@ const stages = [
   .description, figcaption {
     margin: 1rem 0 0;
     color: var(--home-light-muted);
-    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    font-size: clamp(1.05rem, min(1.6vw, 3.1svh), 1.25rem);
     line-height: 1.4;
     text-wrap: pretty;
   }
