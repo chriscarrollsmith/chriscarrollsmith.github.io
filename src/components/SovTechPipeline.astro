@@ -71,29 +71,63 @@ const stages = [
     <div class="illustrations">
       {stages.map(({ id, title, image: Image, alt, caption }, index) => (
         // eslint-disable-next-line react/jsx-key
-        <figure id={id}>
-          <h3><span class="number">0{index + 1}</span>{title}</h3>
-          <Image role="img" aria-label={alt} />
-          <figcaption>{caption}</figcaption>
-        </figure>
+        <div class="step" id={id}>
+          <div class="layer">
+            <figure>
+              <h3><span class="number">0{index + 1}</span>{title}</h3>
+              <Image role="img" aria-label={alt} />
+              <figcaption>{caption}</figcaption>
+            </figure>
+          </div>
+        </div>
       ))}
     </div>
   </div>
 </section>
 
 <script>
-  const links = document.querySelectorAll<HTMLAnchorElement>('#sovtech nav a');
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      for (const link of links) {
-        if (link.hash === `#${entry.target.id}`) link.setAttribute('aria-current', 'step');
-        else link.removeAttribute('aria-current');
-      }
-    }
-  }, { rootMargin: '-48% 0px -48%' });
+  const story = document.getElementById('sovtech');
+  const intro = story?.querySelector('.story-intro');
 
-  document.querySelectorAll('#sovtech figure').forEach((figure) => observer.observe(figure));
+  if (story && intro) {
+    const steps = story.querySelectorAll('.step');
+    const links = story.querySelectorAll<HTMLAnchorElement>('nav a');
+    let current = -1;
+
+    const updateStage = () => {
+      // The sticky intro travels exactly the distance scrolled within the story.
+      const first = steps[0].getBoundingClientRect();
+      const distance = intro.getBoundingClientRect().top - first.top;
+      const progress = Math.max(0, Math.min(steps.length, distance / first.height));
+      const index = Math.min(Math.floor(progress), steps.length - 1);
+
+      if (index !== current) {
+        links[current]?.removeAttribute('aria-current');
+        steps[current]?.classList.remove('active');
+        links[index].setAttribute('aria-current', 'step');
+        steps[index].classList.add('active');
+        current = index;
+      }
+      links[index].style.setProperty('--progress', String(progress - index));
+    };
+
+    const desktop = matchMedia('screen and (min-width: 1024px) and (min-height: 680px)');
+    const resize = new ResizeObserver(updateStage);
+    const setLayout = () => {
+      story.classList.toggle('interactive', desktop.matches);
+      if (desktop.matches) {
+        updateStage();
+        window.addEventListener('scroll', updateStage, { passive: true });
+        resize.observe(story);
+      } else {
+        window.removeEventListener('scroll', updateStage);
+        resize.disconnect();
+      }
+    };
+
+    desktop.addEventListener('change', setLayout);
+    setLayout();
+  }
 </script>
 
 <style>
@@ -199,7 +233,6 @@ const stages = [
   }
 
   figure {
-    --depth: 1rem;
     position: relative;
     display: grid;
     align-content: center;
@@ -222,14 +255,11 @@ const stages = [
     text-wrap: balance;
   }
 
-  @media (min-width: 1024px) and (min-height: 680px) {
-    #sovtech, figure {
-      scroll-margin-top: -1.25rem;
-    }
-
-    #sovtech {
-      padding-block: 0;
-    }
+  #sovtech.interactive {
+    --panel: calc(100svh - 3.25rem);
+    --stride: 45svh;
+    scroll-margin-top: -1.25rem;
+    padding-block: 0;
 
     .story {
       display: grid;
@@ -237,15 +267,14 @@ const stages = [
       justify-content: space-between;
     }
 
-    .story-intro, figure {
-      --depth: 9svh;
-      min-height: calc(100svh - 3.25rem);
+    .story-intro, figure, .illustrations::before {
+      position: sticky;
+      top: 3.25rem;
+      min-height: var(--panel);
       margin-top: 0;
     }
 
     .story-intro {
-      position: sticky;
-      top: 3.25rem;
       align-self: start;
       display: flex;
       flex-direction: column;
@@ -256,40 +285,70 @@ const stages = [
       display: block;
     }
 
+    nav a {
+      position: relative;
+    }
+
+    nav a[aria-current]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 2px;
+      background: var(--mint);
+      transform: scaleX(var(--progress));
+      transform-origin: left;
+    }
+
+    .illustrations::before {
+      display: block;
+      inset-inline: auto;
+      margin-inline: -12%;
+      margin-bottom: calc(-1 * var(--panel));
+    }
+
+    /* The anchors set the scroll distance; each layer spans the entire story. */
+    .illustrations {
+      padding-bottom: var(--panel);
+    }
+
+    .step {
+      height: var(--stride);
+      scroll-margin-top: -1.25rem;
+    }
+
+    .step:not(:first-child) {
+      scroll-margin-top: calc(-1.25rem - var(--stride) / 2);
+    }
+
+    .layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .active .layer {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
     h3 {
       display: none;
     }
 
-    figure :global(svg) {
-      max-height: 58svh;
-      margin-top: 0;
+    figcaption {
+      min-height: 3lh;
     }
-  }
 
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      figure {
-        view-timeline-name: --stage;
-      }
-
-      figure > *, figure :global(.foreground), figure :global(.back-sheets) {
-        animation: drift linear both;
-        animation-timeline: --stage;
-      }
-
-      figure :global(.back-sheets) {
-        --depth: 12%;
-      }
-
-      figure :global(.foreground) {
-        animation-direction: reverse;
-        --depth: 3%;
+    @media (prefers-reduced-motion: no-preference) {
+      .layer {
+        transition: opacity 180ms ease;
       }
     }
   }
 
-  @keyframes drift {
-    from { transform: translateY(calc(-1 * var(--depth))); }
-    to { transform: translateY(var(--depth)); }
+  .interactive figure :global(svg) {
+    max-height: 58svh;
+    margin-top: 0;
   }
 </style>
