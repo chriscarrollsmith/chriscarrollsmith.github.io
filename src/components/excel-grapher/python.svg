@@ -18,7 +18,7 @@
   <text x="132" y="259"><tspan fill="#c8abff">interest</tspan> = <tspan fill="#85c6ff">opening</tspan> * rate</text>
   <text x="132" y="289"><tspan fill="#ffbd85">deficit</tspan> = spending - revenue</text>
   <text x="132" y="319"><tspan fill="#e1adff">return</tspan> <tspan fill="#85c6ff">opening</tspan> + <tspan fill="#c8abff">interest</tspan> + <tspan fill="#ffbd85">deficit</tspan></text>
-  <g class="foreground">
+  <g>
     <rect x="63" y="348" width="470" height="98" rx="10" fill="#0c222a" stroke="#84ead1" stroke-width="1.5"/>
     <text x="85" y="388">closing_debt(60, <tspan fill="#85c6ff">.05</tspan>, 20, 18)</text>
     <text x="85" y="423">closing_debt(60, <tspan fill="#84ead1">.10</tspan>, 20, 18)</text>

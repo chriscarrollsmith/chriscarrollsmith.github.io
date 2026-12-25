@@ -21,12 +21,35 @@ test.describe('Home page accessibility and interactions', () => {
     for (const id of ['visualize', 'emulate']) {
       await page.locator(`#${id}`).evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
       await expect(current).toHaveAttribute('href', `#${id}`);
+      await expect(page.locator(`#${id} .layer`)).toHaveCSS('opacity', '1');
       await expect(page.locator(`#${id} svg`)).toBeInViewport({ ratio: 1 });
     }
 
     await page.getByRole('link', { name: /Transpile to Python/ }).press('Enter');
     await expect(current).toHaveAttribute('href', '#transpile');
     await expect(page.getByRole('img', { name: /Python example/ })).toBeInViewport({ ratio: 1 });
+  });
+
+  test('pins the illustration and caption until the story ends', async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 680 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/#visualize');
+    const layer = page.locator('#visualize .layer');
+    await expect(layer).toHaveCSS('opacity', '1');
+    await expect(layer).toHaveCSS('transition-duration', '0s');
+    await expect(page.locator('#extract .layer')).toHaveCSS('opacity', '0');
+    await expect(page.locator('#sovtech .sources')).toBeInViewport({ ratio: 1 });
+
+    const positions = () => layer.locator('svg, figcaption').evaluateAll(
+      elements => elements.map(el => Math.round(el.getBoundingClientRect().top))
+    );
+    const pinned = await positions();
+    await page.evaluate(() => window.scrollBy({ top: 100, behavior: 'instant' }));
+    expect(await positions()).toEqual(pinned);
+
+    await page.locator('#ideas').evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+    await expect(page.locator('#transpile svg')).not.toBeInViewport();
+    await expect(page.locator('#grapher-title')).not.toBeInViewport();
   });
 
   test('keeps every step readable without motion on small screens', async ({ page }) => {
